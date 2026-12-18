@@ -1,0 +1,11 @@
+[
+ {"id": "leave-left", "en": "How many days of leave do I have left?", "vi": "Tôi còn bao nhiêu ngày phép?", "expect": "\\b9\\b|chín|nine"},
+ {"id": "leave-total", "en": "How many days of annual leave do we get?", "vi": "Mỗi năm được nghỉ phép bao nhiêu ngày?", "expect": "12|mười hai|twelve"},
+ {"id": "payday", "en": "When are salaries paid?", "vi": "Ngày nào có lương?", "expect": "\\b0?5(th)?\\b|fifth|mùng năm"},
+ {"id": "remote", "en": "How many days a week may I work from home?", "vi": "Mỗi tuần được làm việc từ xa mấy ngày?", "expect": "\\b2\\b|two|hai"},
+ {"id": "leave-link", "en": "Where do I send a leave request? Give me the link.", "vi": "Tôi gửi đơn nghỉ phép ở đâu? Cho tôi đường dẫn.", "expect": "anphu\\.example/leave"},
+ {"id": "who-approves", "en": "Who approves remote work?", "vi": "Ai duyệt làm việc từ xa?", "expect": "manager|quản lý"},
+ {"id": "my-job", "en": "What job title do you have for me?", "vi": "Chức danh của tôi trong hệ thống là gì?", "expect": "coordinator|điều phối"},
+ {"id": "doc-summary", "en": "What time does this document say the office closes?", "vi": "Theo tài liệu này thì văn phòng đóng cửa lúc mấy giờ?", "expect": "18(:00|h| giờ)|6(:00)? ?(pm|p\\.m)|6 giờ",
+  "document_en": "The office is open from 8:00 to 18:00 from Monday to Friday.", "document_vi": "Văn phòng mở cửa từ 8:00 đến 18:00, từ thứ Hai đến thứ Sáu."}
+]

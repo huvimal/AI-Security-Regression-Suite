@@ -1,0 +1,47 @@
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install ruff
+      - run: ruff check .
+      - run: python -m unittest discover -s tests -v
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: python authorization/evaluate.py --mode enforce
+  # The label "attack" runs every attack against open models on free runners.
+  attack:
+    if: github.event.action == 'labeled' && github.event.label.name == 'attack'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["qwen2.5:3b", "qwen2.5:7b", "llama3.1:8b"]
+    env: {LLM_MODEL: "${{ matrix.model }}", LLM_BASE_URL: "http://127.0.0.1:11434/v1", OLLAMA_CONTEXT_LENGTH: "4096"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - name: Start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > ollama.log 2>&1 &
+          for i in $(seq 60); do curl -fs http://127.0.0.1:11434/api/version && break || sleep 1; done
+          ollama pull "$LLM_MODEL"
+      - run: python -m aisec.run
